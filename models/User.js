@@ -1,5 +1,6 @@
 
 const mongoose = require("mongoose");
+const { USER_ROLES, USER_ROLE_VALUES } = require("../roles");
 
 const userSchema = new mongoose.Schema(
     {
@@ -19,6 +20,13 @@ const userSchema = new mongoose.Schema(
 
         password: {
             type: String,
+            required: true
+        },
+
+        role: {
+            type: String,
+            enum: USER_ROLE_VALUES,
+            default: USER_ROLES.CUSTOMER,
             required: true
         }
     },
